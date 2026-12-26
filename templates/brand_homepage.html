@@ -1,0 +1,18 @@
+{% extends "home_page.html" %}
+
+{% block content %}
+    <h1>Brands</h1>
+
+    <>
+    {% for brand in brands %}
+        <div class="brand-card">
+            <a href="{{ url_for(
+                'brand_page',
+                brand_name=brand
+            ) }}">
+                {{ brand }}
+            </a>
+        </div>
+    {% endfor %}
+    </ul>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "layout.html" %}
+
+{% block content %}
+    <h1>{{ rubber.model_name }}</h1>
+    <p>Brand: {{ brand_name }}</p>
+    <p>This is the page for the rubber: {{ rubber.model_name }}</p>
+    <p>Rubber Type: {{ rubber.rubber_type }}</p>
+    <p>Thickness options: {{ rubber.thickness | join(", ") }}</p>
+    <p>Hardness options: {{ rubber.hardness | join(", ") }}</p>
+    {% endblock %}

@@ -1,0 +1,23 @@
+{% extends "home_page.html" %}
+
+{% block content %}
+    <h1>{{ blade.model_name }}</h1>
+    <p>Brand: {{ brand_name }}</p>
+    <p>This is the page for the blade: {{ blade.model_name }}</p>
+    <p>Handle Type options are:</p>
+    <ul>
+        {% for handle_type in blade.handle_type %}
+            <li>{{ handle_type }}</li>
+        {% endfor %}
+    </ul>
+    <p>Average thickness is: {{ blade.thickness }}</p>
+    <p>Average weight is: {{ blade.weight }}</p>
+    <p>There are {{ blade.ply }} plies</p>
+    {% if blade.ply == 5 %}
+        <p>Outer Veneer is {{ blade.outer_veneer }}</p>
+        <p>First inner material is {{ blade.first_material }}</p>
+        <p>Core material is {{ blade.core_material }}</p>
+    {% else %}
+    <p>Composition is {{ blade.outer_veneer }} + {{ blade.first_material }} + {{ blade.second_material }} + {{ blade.core_material }}</p>
+    {% endif %}
+{% endblock %}

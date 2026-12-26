@@ -1,0 +1,53 @@
+engine → knows the database
+SessionLocal → lets you interact
+Base → tracks your tables
+
+ORM = Object Relational Mapper
+
+Python object  ⇄  Database row
+Python class   ⇄  Database table
+   Every database needs a primary key; a primary key
+   uniquely identifies each row of the database
+
+database.py represents How do I connect to the db?:
+Creates shared infrastructure:
+- engine (connection)
+- SessionLocal (database access)
+- Base (registry)
+
+models.py represents what does my data look like?:
+Defines tables:
+- Rubber(Base)
+→ automatically registers into Base.metadata
+
+main.py:
+Controls execution:
+1. imports models → triggers registration
+2. Base.metadata.create_all(engine) → builds tables
+
+When importing models you're not importing to use
+variables but to EXECUTE THE FILE so SQLAlchemy
+can register the table!
+
+SQLAlchemy does NOT “update tables” automatically.
+
+It only does:
+
+✅ create tables if missing
+❌ does NOT modify existing tables
+
+uv pip freeze > requirements.txt
+
+How to query using SQLAlchemy:
+
+database = SessionLocal()
+
+database.query(Rubber) # This means look inside the Rubber table
+
+.filter(Rubber.model_name == Rubber_name) # Only show rows where the rubber name matches
+
+after fetching:
+
+.first() # This means one or no options chosen
+.all() # This means a list of data
+.one() # Exactly one or nothing (if there's multiple entries it doesn't work)

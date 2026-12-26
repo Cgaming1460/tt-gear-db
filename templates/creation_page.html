@@ -1,0 +1,47 @@
+{% extends "home_page.html" %}
+
+{% block content %}
+<h2>Add data</h2>
+<form method="POST">
+    <label for="brand_name">Brand Name:</label>
+    <input type="text" id="brand_name" name="brand_name"><br><br>
+
+    <label for="rubber_name">Rubber Name:</label>
+    <input type="text" id="rubber_name" name="rubber_name"><br><br>
+    <label for="hardness">Hardness:</label>
+    <input
+    type="text"
+    name="hardness"
+    placeholder="37,38,39,40">
+    <input
+    type="text"
+    name="rubber_thickness"
+    placeholder="2.1,2.15,2.2"><br><br>
+    <label for="rubber_type">Rubber Type:</label>
+    <input type="text" id="rubber_type" name="rubber_type"><br><br>
+
+    <label for="blade_name">Blade Name:</label>
+    <input type="text" id="blade_name" name="blade_name"><br><br>
+    <label for="ply">Ply:</label>
+    <input type="text" id="ply" name="ply"><br><br>
+    <label for="outer_veneer">Outer Veneer:</label>
+    <input type="text" id="outer_veneer" name="outer_veneer"><br><br>
+    <label for="first_material">First Inner Material:</label><br><br>
+    <input type="text" id="first_material" name="first_material"><br><br>
+    <label for="second_material">Second Inner Material:</label>
+    <input type="text" id="second_material" name="second_material"><br><br>
+    <label for="core_material">Core Material:</label>
+    <input type="text" id="core_material" name="core_material"><br><br>
+    <label for="weight">Weight:</label>
+    <input type="text" id="weight" name="weight"><br><br>
+    <label for="thickness">Thickness:</label>
+    <input
+    type="text"
+    name="blade_thickness"
+    placeholder="5.8"><br><br>
+    <label for="handle_type">Handle Type:</label>
+    <input type="text" id="handle_type" name="handle_type"><br><br>
+
+    <input type="submit" value="Submit">
+</form>
+{% endblock %}

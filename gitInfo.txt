@@ -1,0 +1,455 @@
+# =========================================================
+# GIT CHEAT SHEET — STANDARD WORKFLOW & LEARNING REFERENCE
+# =========================================================
+
+# ---------------------------------------------------------
+# INITIAL SETUP (RUN ONCE)
+# ---------------------------------------------------------
+
+# Set your Git username
+git config --global user.name "Your Name"
+
+# Set your Git email
+git config --global user.email "your@email.com"
+
+# Check Git config
+git config --global --list
+
+# Check Git version
+git --version
+
+
+# ---------------------------------------------------------
+# CREATE / CLONE REPOSITORIES
+# ---------------------------------------------------------
+
+# Create a new repository in current folder
+git init
+
+# Clone a repository
+git clone REPOSITORY_URL
+
+# Clone into a specific folder
+git clone REPOSITORY_URL folder-name
+
+
+# ---------------------------------------------------------
+# CHECK STATUS & HISTORY
+# ---------------------------------------------------------
+
+# Show repository status
+git status
+
+# Show commit history
+git log
+
+# Compact history view
+git log --oneline
+
+# Graph view of branches/history
+git log --oneline --graph --all
+
+# Show changes not staged
+git diff
+
+# Show staged changes
+git diff --staged
+
+
+# ---------------------------------------------------------
+# STAGING FILES
+# ---------------------------------------------------------
+
+# Stage one file
+git add filename
+
+# Stage multiple files
+git add file1 file2
+
+# Stage everything
+git add .
+
+# Unstage a file
+git restore --staged filename
+
+# Unstage everything
+git restore --staged .
+
+
+# ---------------------------------------------------------
+# COMMITS
+# ---------------------------------------------------------
+
+# Commit staged changes
+git commit -m "Commit message"
+
+# Stage tracked files + commit in one command
+git commit -am "Commit message"
+
+# Amend previous commit message
+git commit --amend -m "New commit message"
+
+# Amend previous commit including staged changes
+git commit --amend
+
+
+# ---------------------------------------------------------
+# BRANCHES
+# ---------------------------------------------------------
+
+# List branches
+git branch
+
+# Create branch
+git branch branch-name
+
+# Switch branch
+git checkout branch-name
+
+# Modern switch command
+git switch branch-name
+
+# Create and switch branch
+git checkout -b branch-name
+
+# Modern equivalent
+git switch -c branch-name
+
+# Rename current branch
+git branch -m new-name
+
+# Delete branch
+git branch -d branch-name
+
+# Force delete branch
+git branch -D branch-name
+
+
+# ---------------------------------------------------------
+# MERGING
+# ---------------------------------------------------------
+
+# Merge branch into current branch
+git merge branch-name
+
+# Example:
+# git checkout master
+# git merge feature-branch
+
+
+# ---------------------------------------------------------
+# REMOTE REPOSITORIES (GITHUB/GITLAB)
+# ---------------------------------------------------------
+
+# View remotes
+git remote -v
+
+# Add remote
+git remote add origin REPOSITORY_URL
+
+# Change remote URL
+git remote set-url origin NEW_URL
+
+# Push branch to remote
+git push origin branch-name
+
+# Push and set upstream tracking
+git push -u origin branch-name
+
+# Pull latest changes
+git pull
+
+# Fetch changes without merging
+git fetch
+
+# Clone from GitHub
+git clone https://github.com/user/repo.git
+
+
+# ---------------------------------------------------------
+# IGNORING FILES
+# ---------------------------------------------------------
+
+# Create .gitignore
+touch .gitignore
+
+# Example .gitignore entries:
+# .venv/
+# __pycache__/
+# *.db
+# .env
+
+# Stop tracking file already committed/staged
+git rm --cached filename
+
+# Stop tracking folder
+git rm -r --cached foldername
+
+
+# ---------------------------------------------------------
+# RESTORING / UNDOING CHANGES
+# ---------------------------------------------------------
+
+# Discard unstaged changes in one file
+git restore filename
+
+# Restore all unstaged changes
+git restore .
+
+# Restore file from previous commit
+git restore --source=HEAD filename
+
+# Remove file from working directory and Git
+git rm filename
+
+# Rename/move file
+git mv oldname newname
+
+
+# ---------------------------------------------------------
+# RESETTING
+# ---------------------------------------------------------
+
+# Soft reset (keep changes staged)
+git reset --soft HEAD~1
+
+# Mixed reset (keep changes unstaged)
+git reset HEAD~1
+
+# Hard reset (DELETE changes)
+git reset --hard HEAD~1
+
+# Reset specific file
+git reset filename
+
+# Reset everything to latest commit
+git reset --hard HEAD
+
+
+# ---------------------------------------------------------
+# STASHING
+# ---------------------------------------------------------
+
+# Temporarily save changes
+git stash
+
+# List stashes
+git stash list
+
+# Restore latest stash
+git stash pop
+
+# Restore stash without deleting it
+git stash apply
+
+# Delete latest stash
+git stash drop
+
+
+# ---------------------------------------------------------
+# TAGS
+# ---------------------------------------------------------
+
+# Create tag
+git tag v1.0
+
+# List tags
+git tag
+
+# Push tags
+git push --tags
+
+
+# ---------------------------------------------------------
+# VIEWING FILES / COMMITS
+# ---------------------------------------------------------
+
+# Show commit details
+git show
+
+# Show specific commit
+git show COMMIT_HASH
+
+# Show who changed lines in file
+git blame filename
+
+
+# ---------------------------------------------------------
+# CLEANING
+# ---------------------------------------------------------
+
+# Remove untracked files
+git clean -f
+
+# Remove untracked files and folders
+git clean -fd
+
+# Preview clean operation
+git clean -fdn
+
+
+# ---------------------------------------------------------
+# REBASE (INTERMEDIATE)
+# ---------------------------------------------------------
+
+# Rebase current branch onto another
+git rebase branch-name
+
+# Interactive rebase
+git rebase -i HEAD~3
+
+
+# ---------------------------------------------------------
+# COMMON WORKFLOW
+# ---------------------------------------------------------
+
+# 1. Check status
+git status
+
+# 2. Edit files
+
+# 3. Stage changes
+git add .
+
+# 4. Commit changes
+git commit -m "Describe changes"
+
+# 5. Push changes
+git push
+
+
+# ---------------------------------------------------------
+# FEATURE BRANCH WORKFLOW
+# ---------------------------------------------------------
+
+# Create feature branch
+git switch -c feature-name
+
+# Make changes
+
+# Stage
+git add .
+
+# Commit
+git commit -m "Add feature"
+
+# Switch back
+git switch master
+
+# Merge feature
+git merge feature-name
+
+# Delete merged branch
+git branch -d feature-name
+
+
+# ---------------------------------------------------------
+# UV + PYTHON WORKFLOW
+# ---------------------------------------------------------
+
+# Create virtual environment
+uv venv
+
+# Activate environment (fish shell)
+source .venv/bin/activate.fish
+
+# Install dependency
+uv add requests
+
+# Run Python file
+uv run python main.py
+
+# Run tests
+uv run pytest
+
+# Sync dependencies
+uv sync
+
+
+# ---------------------------------------------------------
+# GOOD COMMIT MESSAGE EXAMPLES
+# ---------------------------------------------------------
+
+# Initial commit
+git commit -m "Initial commit"
+
+# Add feature
+git commit -m "Add player search functionality"
+
+# Fix bug
+git commit -m "Fix database connection issue"
+
+# Refactor code
+git commit -m "Refactor CRUD functions"
+
+# Update docs
+git commit -m "Update README"
+
+
+# ---------------------------------------------------------
+# IMPORTANT CONCEPTS
+# ---------------------------------------------------------
+
+# Working directory:
+# Your actual files
+
+# Staging area:
+# Files prepared for next commit
+
+# Commit:
+# Snapshot of project history
+
+# Branch:
+# Independent line of development
+
+# Merge:
+# Combine branches
+
+# Remote:
+# Online repository (GitHub etc.)
+
+
+# ---------------------------------------------------------
+# VERY IMPORTANT SAFETY RULES
+# ---------------------------------------------------------
+
+# ALWAYS check before hard reset:
+git status
+
+# NEVER run unless certain:
+git reset --hard
+
+# ALWAYS pull before pushing in team projects:
+git pull
+
+# ALWAYS use .gitignore for:
+# .venv/
+# __pycache__/
+# *.db
+# .env
+# build files
+
+
+# ---------------------------------------------------------
+# HELPFUL LEARNING COMMANDS
+# ---------------------------------------------------------
+
+# See every branch and commit visually
+git log --oneline --graph --all
+
+# See exact file changes
+git diff
+
+# See staged changes
+git diff --staged
+
+# See ignored files
+git status --ignored
+
+# Check why file is ignored
+git check-ignore -v filename
+
+
+# =========================================================
+# END
+# =========================================================
