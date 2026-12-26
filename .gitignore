@@ -1,0 +1,19 @@
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Virtual environment (belt-and-suspenders alongside .venv/.gitignore)
+.venv/
+
+# Local SQLite database
+*.db
+*.sqlite3
+
+# Secrets
+.env
+
+# Personal notes (remove if you want these in Git)
+dbInfo.txt
+gitInfo.txt
+git.md
+flask_documentation.md
