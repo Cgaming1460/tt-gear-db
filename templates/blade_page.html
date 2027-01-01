@@ -20,4 +20,7 @@
     {% else %}
     <p>Composition is {{ blade.outer_veneer }} + {{ blade.first_material }} + {{ blade.second_material }} + {{ blade.core_material }}</p>
     {% endif %}
-{% endblock %}
+
+    <img src="{{ url_for('static', filename='images/Blades/' + brand_name + '/' + blade.model_name + '.png') }}" alt="blade.model_name" width="500" height="500">
+
+    {% endblock %}
